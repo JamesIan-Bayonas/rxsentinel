@@ -15,6 +15,7 @@ def anyio_backend():
 def isolate_database_config(monkeypatch):
     # Tests never inherit the real development database from .env.
     monkeypatch.setenv("RXSENTINEL_DATABASE_URL", "")
+    monkeypatch.setenv("RXSENTINEL_AUTH_ENABLED", "0")
 
 
 @pytest.fixture
